@@ -1,0 +1,113 @@
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1rem 2rem;
+    z-index: 1000;
+    border-radius: 0 0 16px 16px;
+    border-top: none;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    /* Center the content wrapper */
+}
+
+/* This class was removed from HTML in previous edit, but I should target the direct children if passing just nav-content */
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    /* This forces Logo Left, Links Right */
+    align-items: center;
+    width: 100%;
+    margin: 0;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.nav-links li a {
+    font-weight: 500;
+    position: relative;
+    font-size: 0.95rem;
+}
+
+.nav-links li a:not(.btn-primary)::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: var(--accent-color);
+    transition: width 0.3s ease;
+}
+
+.nav-links li a:not(.btn-primary):hover::after,
+.nav-links li a.active-link::after {
+    width: 100%;
+}
+
+.nav-links li a.active-link {
+    color: var(--accent-color);
+}
+
+.mobile-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.bar {
+    width: 25px;
+    height: 3px;
+    background-color: var(--text-primary);
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        background-color: var(--bg-secondary);
+        padding: 2rem;
+        gap: 1.5rem;
+        clip-path: circle(0% at 100% 0);
+        transition: clip-path 0.5s ease-in-out;
+        border-bottom: 1px solid var(--glass-border);
+    }
+
+    .nav-links.active {
+        clip-path: circle(150% at 100% 0);
+    }
+
+    .mobile-toggle {
+        display: flex;
+    }
+
+    .bar.open:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 6px);
+    }
+
+    .bar.open:nth-child(2) {
+        opacity: 0;
+    }
+
+    .bar.open:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -6px);
+    }
+}
+
+.nav-logo {
+    height: 50px;
+    object-fit: contain;
+}
